@@ -17,7 +17,13 @@ import CampusMap from "./CampusMap.jsx";
 import QRCodeGenerator from "./QRCodeGenerator.jsx";
 
 function App() {
-  const [activePage, setActivePage] = useState("Dashboard");
+  const [activePage, setActivePage] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    return params.get("page") === "map"
+      ? "Campus Map"
+      : "Dashboard";
+  });
 
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard },
