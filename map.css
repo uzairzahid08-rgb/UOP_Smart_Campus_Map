@@ -20,3 +20,39 @@
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* Remove default marker background */
+
+.campus-custom-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Custom Campus Building Marker */
+
+.campus-marker-pin {
+  width: 42px;
+  height: 42px;
+  background: #1769d2;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 8px;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* Keep building icon upright */
+
+.campus-marker-pin svg {
+  transform: rotate(45deg);
+}
+
+/* Marker hover effect */
+
+.campus-custom-marker:hover .campus-marker-pin {
+  background: #0b4da8;
+  transform: rotate(-45deg) scale(1.15);
+}
