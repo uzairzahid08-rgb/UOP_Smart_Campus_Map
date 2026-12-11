@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import campusLocations from "./campusLocations";
-import "../styles/qr.css";
+import "./qr.css";
 
 function QRCodeGenerator() {
   const [selectedLocation, setSelectedLocation] = useState(
