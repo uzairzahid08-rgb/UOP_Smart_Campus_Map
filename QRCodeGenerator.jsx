@@ -1,69 +1,45 @@
 
-import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import campusLocations from "./campusLocations";
 import "./qr.css";
 
 function QRCodeGenerator() {
-  const [selectedLocation, setSelectedLocation] = useState(
-    campusLocations[0]?.id || ""
-  );
-
-  const location = campusLocations.find(
-    (item) => item.id === Number(selectedLocation)
-  );
-
-  const qrValue = location
-    ? `${window.location.origin}/?location=${encodeURIComponent(
-        location.name
-      )}`
-    : "";
+  const mapUrl = `${window.location.origin}${import.meta.env.BASE_URL}?page=map`;
 
   return (
     <div className="qr-generator">
       <div className="qr-header">
-        <h2>QR Code Generator</h2>
-        <p>Generate QR codes for campus locations.</p>
+        <h2>UOP Smart Campus QR Code</h2>
+        <p>
+          Scan this QR code to open the University of Peshawar
+          Campus Map directly on your mobile.
+        </p>
       </div>
 
       <div className="qr-content">
         <div className="qr-form">
-          <label>Select Campus Location</label>
+          <h3>Campus Map Access</h3>
 
-          <select
-            value={selectedLocation}
-            onChange={(e) => setSelectedLocation(e.target.value)}
-          >
-            {campusLocations.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
+          <p>
+            One QR code for the complete University of Peshawar
+            Smart Campus Map.
+          </p>
 
-          {location && (
-            <div className="qr-location-details">
-              <h3>{location.name}</h3>
-              <p>University of Peshawar</p>
-            </div>
-          )}
+          <div className="qr-location-details">
+            <h3>University of Peshawar</h3>
+            <p>Campus Navigation System</p>
+          </div>
         </div>
 
         <div className="qr-preview">
-          {location ? (
-            <>
-              <QRCodeSVG
-                value={qrValue}
-                size={220}
-                level="H"
-                includeMargin={true}
-              />
-              <h3>{location.name}</h3>
-              <p>Scan to open campus location</p>
-            </>
-          ) : (
-            <p>No campus location available.</p>
-          )}
+          <QRCodeSVG
+            value={mapUrl}
+            size={240}
+            level="H"
+            includeMargin={true}
+          />
+
+          <h3>Scan to Open Campus Map</h3>
+          <p>UOP Smart Campus Navigation</p>
         </div>
       </div>
     </div>
