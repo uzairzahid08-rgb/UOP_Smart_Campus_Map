@@ -11,7 +11,7 @@ import {
   Navigation,
 } from "lucide-react";
 
-import CampusMap from "./components/CampusMap";
+import CampusMap from "./CampusMap";
 
 function App() {
   const [activePage, setActivePage] = useState(() => {
