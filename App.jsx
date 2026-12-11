@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Map,
   Building2,
-  QrCode,
   MapPin,
   Settings,
   Bell,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 
 import CampusMap from "./CampusMap.jsx";
-import QRCodeGenerator from "./QRCodeGenerator.jsx";
 
 function App() {
   const [activePage, setActivePage] = useState(() => {
@@ -29,7 +27,6 @@ function App() {
     { name: "Dashboard", icon: LayoutDashboard },
     { name: "Campus Map", icon: Map },
     { name: "Buildings", icon: Building2 },
-    { name: "QR Codes", icon: QrCode },
   ];
 
   return (
@@ -139,12 +136,6 @@ function App() {
                   <h3>Locations</h3>
                   <strong>--</strong>
                 </div>
-
-                <div className="stat-card">
-                  <QrCode size={23} />
-                  <h3>QR Codes</h3>
-                  <strong>--</strong>
-                </div>
               </div>
 
               <div className="map-section">
@@ -177,8 +168,6 @@ function App() {
               <CampusMap />
             </div>
           )}
-
-          {activePage === "QR Codes" && <QRCodeGenerator />}
 
           {activePage === "Buildings" && (
             <div className="map-section">
