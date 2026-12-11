@@ -13,8 +13,8 @@ import {
   Layers,
 } from "lucide-react";
 
-import CampusMap from "./components/CampusMap";
-import QRCodeGenerator from "./components/QRCodeGenerator";
+import CampusMap from "./CampusMap.jsx";
+import QRCodeGenerator from "./QRCodeGenerator.jsx";
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
@@ -28,10 +28,7 @@ function App() {
 
   return (
     <div className="app-container">
-
-      {/* Sidebar */}
       <aside className="sidebar">
-
         <div className="brand">
           <div className="brand-icon">
             <MapPin size={24} />
@@ -44,7 +41,6 @@ function App() {
         </div>
 
         <nav className="sidebar-nav">
-
           <p className="nav-heading">MAIN MENU</p>
 
           {menuItems.map((item) => {
@@ -75,21 +71,16 @@ function App() {
             <Settings size={19} />
             Settings
           </button>
-
         </nav>
 
         <div className="sidebar-footer">
           <strong>University of Peshawar</strong>
           <span>Smart Campus System</span>
         </div>
-
       </aside>
 
-      {/* Main Content */}
       <main className="main-content">
-
         <header className="top-header">
-
           <div>
             <h1>{activePage}</h1>
             <p>University of Peshawar Campus Overview</p>
@@ -105,12 +96,9 @@ function App() {
               <span>Administrator</span>
             </div>
           </div>
-
         </header>
 
         <section className="dashboard-content">
-
-          {/* Dashboard */}
           {activePage === "Dashboard" && (
             <>
               <div className="welcome-section">
@@ -128,7 +116,6 @@ function App() {
               </div>
 
               <div className="stats-grid">
-
                 <div className="stat-card">
                   <Map size={23} />
                   <h3>Campus Maps</h3>
@@ -152,11 +139,9 @@ function App() {
                   <h3>QR Codes</h3>
                   <strong>--</strong>
                 </div>
-
               </div>
 
               <div className="map-section">
-
                 <div className="section-header">
                   <div>
                     <h2>Campus Map</h2>
@@ -170,12 +155,10 @@ function App() {
                 </div>
 
                 <CampusMap />
-
               </div>
             </>
           )}
 
-          {/* Campus Map */}
           {activePage === "Campus Map" && (
             <div className="map-section">
               <div className="section-header">
@@ -189,12 +172,8 @@ function App() {
             </div>
           )}
 
-          {/* QR Codes */}
-          {activePage === "QR Codes" && (
-            <QRCodeGenerator />
-          )}
+          {activePage === "QR Codes" && <QRCodeGenerator />}
 
-          {/* Buildings */}
           {activePage === "Buildings" && (
             <div className="map-section">
               <h2>Campus Buildings</h2>
@@ -202,18 +181,14 @@ function App() {
             </div>
           )}
 
-          {/* Settings */}
           {activePage === "Settings" && (
             <div className="map-section">
               <h2>Settings</h2>
               <p>System settings will be available here.</p>
             </div>
           )}
-
         </section>
-
       </main>
-
     </div>
   );
 }
