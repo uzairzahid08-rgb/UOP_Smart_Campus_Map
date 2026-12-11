@@ -4,34 +4,33 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   Map,
-  Building2,
   MapPin,
-  Settings,
-  Bell,
-  Plus,
-  Layers,
+  BookOpen,
+  GraduationCap,
+  Compass,
+  Navigation,
 } from "lucide-react";
 
-import CampusMap from "./CampusMap.jsx";
+import CampusMap from "./components/CampusMap";
 
 function App() {
   const [activePage, setActivePage] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-
-    return params.get("page") === "map"
-      ? "Campus Map"
-      : "Dashboard";
+    return params.get("page") === "map" ? "Campus Map" : "Dashboard";
   });
 
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard },
     { name: "Campus Map", icon: Map },
-    { name: "Buildings", icon: Building2 },
+    { name: "Campus Guide", icon: BookOpen },
   ];
 
   return (
     <div className="app-container">
+
+      {/* Sidebar */}
       <aside className="sidebar">
+
         <div className="brand">
           <div className="brand-icon">
             <MapPin size={24} />
@@ -44,6 +43,7 @@ function App() {
         </div>
 
         <nav className="sidebar-nav">
+
           <p className="nav-heading">MAIN MENU</p>
 
           {menuItems.map((item) => {
@@ -63,62 +63,53 @@ function App() {
             );
           })}
 
-          <p className="nav-heading">SYSTEM</p>
-
-          <button
-            className={`nav-link ${
-              activePage === "Settings" ? "active" : ""
-            }`}
-            onClick={() => setActivePage("Settings")}
-          >
-            <Settings size={19} />
-            Settings
-          </button>
         </nav>
 
         <div className="sidebar-footer">
           <strong>University of Peshawar</strong>
           <span>Smart Campus System</span>
         </div>
+
       </aside>
 
+      {/* Main Content */}
       <main className="main-content">
+
         <header className="top-header">
+
           <div>
             <h1>{activePage}</h1>
             <p>University of Peshawar Campus Overview</p>
           </div>
 
           <div className="header-actions">
-            <button className="icon-button">
-              <Bell size={20} />
-            </button>
-
             <div className="user-profile">
               <div className="user-avatar">U</div>
               <span>Administrator</span>
             </div>
           </div>
+
         </header>
 
         <section className="dashboard-content">
+
+          {/* Dashboard */}
           {activePage === "Dashboard" && (
             <>
+
               <div className="welcome-section">
                 <div>
                   <h2>Welcome to UOP Smart Campus Map</h2>
                   <p>
-                    Explore and navigate the University of Peshawar campus.
+                    Explore campus locations and navigate the
+                    University of Peshawar with ease.
                   </p>
                 </div>
-
-                <button className="primary-button">
-                  <Plus size={18} />
-                  Add Location
-                </button>
               </div>
 
+              {/* Dashboard Statistics */}
               <div className="stats-grid">
+
                 <div className="stat-card">
                   <Map size={23} />
                   <h3>Campus Maps</h3>
@@ -126,64 +117,206 @@ function App() {
                 </div>
 
                 <div className="stat-card">
-                  <Building2 size={23} />
-                  <h3>Buildings</h3>
-                  <strong>--</strong>
+                  <GraduationCap size={23} />
+                  <h3>Departments</h3>
+                  <strong>06</strong>
                 </div>
 
                 <div className="stat-card">
                   <MapPin size={23} />
-                  <h3>Locations</h3>
-                  <strong>--</strong>
+                  <h3>Campus Locations</h3>
+                  <strong>06</strong>
                 </div>
+
+                <div className="stat-card">
+                  <Compass size={23} />
+                  <h3>Navigation</h3>
+                  <strong>Ready</strong>
+                </div>
+
               </div>
 
+              {/* Campus Map */}
               <div className="map-section">
+
                 <div className="section-header">
                   <div>
                     <h2>Campus Map</h2>
                     <p>University of Peshawar, Pakistan</p>
                   </div>
 
-                  <button className="secondary-button">
-                    <Layers size={17} />
-                    Map Layers
+                  <button
+                    className="secondary-button"
+                    onClick={() => setActivePage("Campus Map")}
+                  >
+                    <Map size={17} />
+                    Open Full Map
                   </button>
                 </div>
 
                 <CampusMap />
+
               </div>
+
+              {/* Quick Campus Guide */}
+              <div className="map-section">
+
+                <div className="section-header">
+                  <div>
+                    <h2>Explore Your Campus</h2>
+                    <p>
+                      Find campus locations and learn how to use the map.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="stats-grid">
+
+                  <div className="stat-card">
+                    <MapPin size={23} />
+                    <h3>Find Locations</h3>
+                    <p>Explore marked campus locations on the map.</p>
+                  </div>
+
+                  <div className="stat-card">
+                    <Navigation size={23} />
+                    <h3>Explore Map</h3>
+                    <p>Zoom in and move around the campus map.</p>
+                  </div>
+
+                  <div className="stat-card">
+                    <BookOpen size={23} />
+                    <h3>Campus Guide</h3>
+                    <p>Learn about the campus map and its features.</p>
+                    <button
+                      className="secondary-button"
+                      onClick={() => setActivePage("Campus Guide")}
+                    >
+                      Open Guide
+                    </button>
+                  </div>
+
+                </div>
+
+              </div>
+
             </>
           )}
 
+          {/* Campus Map */}
           {activePage === "Campus Map" && (
+
             <div className="map-section">
+
               <div className="section-header">
                 <div>
                   <h2>University Campus Map</h2>
-                  <p>Explore campus locations and navigation.</p>
+                  <p>
+                    Explore campus locations and navigation.
+                  </p>
                 </div>
               </div>
 
               <CampusMap />
+
             </div>
+
           )}
 
-          {activePage === "Buildings" && (
-            <div className="map-section">
-              <h2>Campus Buildings</h2>
-              <p>Building management will be added in the next step.</p>
-            </div>
+          {/* Campus Guide */}
+          {activePage === "Campus Guide" && (
+
+            <>
+
+              <div className="welcome-section">
+                <div>
+                  <h2>University of Peshawar Campus Guide</h2>
+                  <p>
+                    A simple guide to exploring and navigating the campus.
+                  </p>
+                </div>
+              </div>
+
+              <div className="map-section">
+
+                <div className="section-header">
+                  <div>
+                    <h2>How to Use the Campus Map</h2>
+                    <p>Follow these simple steps.</p>
+                  </div>
+                </div>
+
+                <div className="stats-grid">
+
+                  <div className="stat-card">
+                    <MapPin size={23} />
+                    <h3>1. Find Locations</h3>
+                    <p>
+                      Open Campus Map to view the marked locations
+                      around the university.
+                    </p>
+                  </div>
+
+                  <div className="stat-card">
+                    <Compass size={23} />
+                    <h3>2. Zoom In and Out</h3>
+                    <p>
+                      Use map controls or your fingers to zoom
+                      in and out of the map.
+                    </p>
+                  </div>
+
+                  <div className="stat-card">
+                    <Navigation size={23} />
+                    <h3>3. Explore the Campus</h3>
+                    <p>
+                      Move around the map to explore different
+                      campus areas.
+                    </p>
+                  </div>
+
+                  <div className="stat-card">
+                    <GraduationCap size={23} />
+                    <h3>4. Locate Departments</h3>
+                    <p>
+                      Explore the available department markers
+                      on the campus map.
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="map-section">
+
+                <div className="section-header">
+                  <div>
+                    <h2>Ready to Explore?</h2>
+                    <p>
+                      Open the interactive map to explore the university.
+                    </p>
+                  </div>
+
+                  <button
+                    className="secondary-button"
+                    onClick={() => setActivePage("Campus Map")}
+                  >
+                    <Map size={17} />
+                    Open Campus Map
+                  </button>
+                </div>
+
+              </div>
+
+            </>
+
           )}
 
-          {activePage === "Settings" && (
-            <div className="map-section">
-              <h2>Settings</h2>
-              <p>System settings will be available here.</p>
-            </div>
-          )}
         </section>
+
       </main>
+
     </div>
   );
 }
