@@ -1,0 +1,42 @@
+
+@import "tailwindcss";
+
+@import "leaflet/dist/leaflet.css";
+
+@import "./components.css";
+@import "./layout.css";
+@import "./map.css";
+
+/* Global Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8fafc;
+  color: #172b22;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
